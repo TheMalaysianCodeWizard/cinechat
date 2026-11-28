@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineChat — a conversational, proactive movie recommender</title>
+  <meta name="description" content="Chat-based movie recommender built on MovieLens with matrix factorization, content similarity and association rules. Runs entirely in the browser.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🎬</span>
+      <div>
+        <h1>CineChat</h1>
+        <p class="tag">Tell me what you've watched. I'll suggest what's next and tell you why.</p>
+      </div>
+    </div>
+    <div class="controls" aria-label="Recommendation controls">
+      <label class="slider">
+        <span>Familiar</span>
+        <input id="explore" type="range" min="0" max="100" value="50" aria-label="Familiar to adventurous">
+        <span>Adventurous</span>
+      </label>
+      <label class="toggle">
+        <input id="proactive" type="checkbox" checked>
+        <span>Proactive suggestions</span>
+      </label>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="chat" aria-label="Conversation">
+      <div id="log" class="log" role="log" aria-live="polite"></div>
+      <div id="chips" class="chips" aria-label="Quick replies"></div>
+      <form id="form" class="composer" autocomplete="off">
+        <input id="input" type="text" placeholder="Try: “I loved Inception” or “90s comedies, no horror”" aria-label="Message">
+        <button type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="recs" aria-label="Recommendations">
+      <div class="recs-head">
+        <h2 id="recs-title">Popular picks to start with</h2>
+        <div id="filters" class="filters"></div>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div class="recs-foot">
+        <button id="more" class="ghost">Show different picks</button>
+      </div>
+    </section>
+
+    <aside class="profile" aria-label="Your taste profile">
+      <h2>What I know about you</h2>
+      <p id="profile-summary" class="muted">Nothing yet. Rate a few movies and I'll learn your taste.</p>
+      <div id="genre-bars" class="bars"></div>
+      <h3>Your ratings</h3>
+      <ul id="rated" class="list"></ul>
+      <h3>Saved for later</h3>
+      <ul id="saved" class="list"></ul>
+      <button id="reset" class="ghost small">Forget everything</button>
+      <p class="privacy">Runs entirely in this browser tab. Your ratings are never sent anywhere and are cleared when you close the page.</p>
+    </aside>
+  </main>
+
+  <footer class="foot">
+    <span id="meta">Loading model…</span>
+    · Data: <a href="https://grouplens.org/datasets/movielens/" target="_blank" rel="noopener">MovieLens</a> (Harper &amp; Konstan, 2015), not endorsed by GroupLens
+    · Adapted from G. Albini's <a href="https://github.com/gabri-al/recommender_system" target="_blank" rel="noopener">SVD + Flask recommender</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
