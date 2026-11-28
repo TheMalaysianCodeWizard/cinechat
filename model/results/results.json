@@ -1,0 +1,109 @@
+{
+  "n_train": 80693,
+  "n_test": 20143,
+  "rmse": {
+    "Global mean": 1.0454619693203058,
+    "User + movie bias": 0.8669156168750851,
+    "Biased MF / ALS (k=40, lambda=10.0)": 0.8581080121280535
+  },
+  "grid": [
+    {
+      "k": 10,
+      "lambda": 2.0,
+      "rmse": 0.9557430268262982,
+      "seconds": 2.3
+    },
+    {
+      "k": 10,
+      "lambda": 5.0,
+      "rmse": 0.8996178573245057,
+      "seconds": 2.2
+    },
+    {
+      "k": 10,
+      "lambda": 10.0,
+      "rmse": 0.8640855179703757,
+      "seconds": 2.2
+    },
+    {
+      "k": 10,
+      "lambda": 20.0,
+      "rmse": 0.8652614621878648,
+      "seconds": 2.3
+    },
+    {
+      "k": 20,
+      "lambda": 2.0,
+      "rmse": 1.000558211136088,
+      "seconds": 2.6
+    },
+    {
+      "k": 20,
+      "lambda": 5.0,
+      "rmse": 0.9164770962682754,
+      "seconds": 2.7
+    },
+    {
+      "k": 20,
+      "lambda": 10.0,
+      "rmse": 0.8655210711735037,
+      "seconds": 2.6
+    },
+    {
+      "k": 20,
+      "lambda": 20.0,
+      "rmse": 0.8654318415917001,
+      "seconds": 2.6
+    },
+    {
+      "k": 40,
+      "lambda": 2.0,
+      "rmse": 0.9863855885229847,
+      "seconds": 3.8
+    },
+    {
+      "k": 40,
+      "lambda": 5.0,
+      "rmse": 0.9016569105321713,
+      "seconds": 3.8
+    },
+    {
+      "k": 40,
+      "lambda": 10.0,
+      "rmse": 0.8581080121280535,
+      "seconds": 3.8
+    },
+    {
+      "k": 40,
+      "lambda": 20.0,
+      "rmse": 0.8656356675725546,
+      "seconds": 3.8
+    }
+  ],
+  "best": {
+    "k": 40,
+    "lambda": 10.0
+  },
+  "recall_at_10": {
+    "Most popular": 0.15654561487894822,
+    "Hybrid MF + popularity (w=0.1)": 0.14995724440168884,
+    "Hybrid MF + popularity (w=0.25)": 0.1615119448452782,
+    "Hybrid MF + popularity (w=0.5)": 0.16716637272192827,
+    "Biased MF / ALS only": 0.12774303885414995
+  },
+  "n_users_ranked": 594,
+  "meta": {
+    "name": "CineChat",
+    "dataset": "MovieLens ml-latest-small (Harper & Konstan, 2015)",
+    "ratings": 100836,
+    "users": 610,
+    "movies_in_dataset": 9742,
+    "movies_exported": 2269,
+    "k": 40,
+    "lambda": 10.0,
+    "mu": 3.5016,
+    "built": "2026-11-28"
+  },
+  "n_rules": 5899,
+  "build_seconds": 40.0
+}
